@@ -1,3 +1,55 @@
+# Shourov Dadu VC Bot — VPS Setup (install.sh)
+
+VPS e ek command ei sob setup hobe. Root login hole `sudo` lagbe na.
+
+```bash
+apt update && apt install -y git
+mkdir shourov-dadu-vc-bot
+cd shourov-dadu-vc-bot
+git clone https://github.com/alamin126666/live-joiner-render-v2.git .
+chmod +x install.sh
+./install.sh
+```
+
+`install.sh` ja ja kore:
+
+1. Python + ffmpeg na thakle automatically install kore, `.venv` baniye
+   `requirements.txt` er sob requirements install kore.
+2. **Bot token** (@BotFather), **API ID** + **API Hash** (my.telegram.org),
+   ar **Owner ID** (@userinfobot) chaibe.
+3. Optional: **MongoDB URI** + **DATA KEY** (restart e data na harate chaile)
+   ar **WEBAPP URL** (https domain thakle Mini App panel er jonno) —
+   na lagle Enter dilei hobe.
+4. Sob `.env` file e save kore (permission 600), tarpor bot on kore dey
+   `python bot.py` diye.
+
+Bot kivabe cholbe choose korte hobe:
+
+| Option | Mane |
+|---|---|
+| `1` Foreground (Enter) | Ekhanei `python bot.py` cholbe. Ctrl+C dile bondho. |
+| `2` Service (VPS er jonno best) | systemd service. VPS reboot hole auto on, crash hole auto restart. |
+| `3` Background | nohup diye pichone cholbe. SSH bondho korleo cholbe. |
+
+Pore bot chalano / bondho / update:
+
+```bash
+./start.sh        # foreground e python bot.py
+./stop.sh         # bot bondho
+git pull          # code update
+systemctl restart shourov-dadu-vc-bot   # service mode e thakle restart
+journalctl -u shourov-dadu-vc-bot -f    # service mode e live log
+tail -f bot.log                         # background mode e live log
+```
+
+Token / API / Owner ID bodlate chaile abar `./install.sh` run koro —
+notun value dile setai save hobe, Enter dile ager tai thakbe.
+
+Sabdhanota: `.env` file e bot token + API hash thake — kauke dio na,
+GitHub eo upload koro na (`.gitignore` e dewa ache).
+
+---
+
 # Vc Joiner Bot Improve — Render + cron-job.org Setup
 
 ## 1) GitHub e upload
