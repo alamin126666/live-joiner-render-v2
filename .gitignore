@@ -5,3 +5,6 @@ silence.wav
 *.tmp
 __pycache__/
 *.session
+.venv/
+bot.log
+bot.pid
